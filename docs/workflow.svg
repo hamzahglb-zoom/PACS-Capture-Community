@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="970" height="318" viewBox="0 0 970 318" role="img" aria-labelledby="title desc">
+<title id="title">PACS Capture Community, local demo workflow</title>
+<desc id="desc">A viewer requests three synthetic images. Chrome records the approved requests. The local host checks each DICOM response and saves three files. A second run skips all three.</desc>
+<rect width="970" height="318" rx="20" fill="#0c1420"/>
+<g font-family="DejaVu Sans,sans-serif" fill="#f0f6ff">
+<g transform="translate(32 31)" fill="none" stroke="#5de6c8" stroke-width="2.8" stroke-linecap="round">
+<path d="M1 11V2H10 M22 2H31V11 M31 21V30H22 M10 30H1V21"/><circle cx="16" cy="16" r="7"/>
+</g>
+<text x="81" y="56" font-size="25" font-weight="bold">PACS Capture Community</text>
+<text x="938" y="53" font-size="13" font-weight="bold" fill="#5de6c8" text-anchor="end" letter-spacing="2">LOCAL DEMO</text>
+<g fill="#142336" stroke="#31475c">
+<rect x="32" y="87" width="258" height="148" rx="12"/>
+<rect x="356" y="87" width="258" height="148" rx="12"/>
+<rect x="680" y="87" width="258" height="148" rx="12"/>
+</g>
+<path d="M301 161h42m-8-8 8 8-8 8m290-8h42m-8-8 8 8-8 8" stroke="#5de6c8" stroke-width="2.5" fill="none"/>
+<g fill="#5de6c8" font-size="13" letter-spacing="1.3" font-weight="bold">
+<text x="51" y="118">01 / VIEWER</text><text x="375" y="118">02 / EXTENSION</text><text x="699" y="118">03 / LOCAL HOST</text>
+</g>
+<g font-size="21" font-weight="bold">
+<text x="51" y="156">Load images</text><text x="375" y="156">Filter requests</text><text x="699" y="156">Check and save</text>
+</g>
+<g font-size="15" fill="#bacadc">
+<text x="51" y="188">One synthetic study</text><text x="51" y="211">Three DICOM instances</text>
+<text x="375" y="188">Approved origin only</text><text x="375" y="211">One study per batch</text>
+<text x="699" y="188">Match identifiers</text><text x="699" y="211">Write each file once</text>
+</g>
+<text x="32" y="282" font-size="16" fill="#bacadc">First run<tspan fill="#5de6c8" font-weight="bold" dx="14">3 saved</tspan></text>
+<text x="356" y="282" font-size="16" fill="#bacadc">Repeat run<tspan fill="#5de6c8" font-weight="bold" dx="14">3 skipped</tspan></text>
+<text x="680" y="282" font-size="16" fill="#bacadc">Final folder<tspan fill="#5de6c8" font-weight="bold" dx="14">3 files</tspan></text>
+</g></svg>
