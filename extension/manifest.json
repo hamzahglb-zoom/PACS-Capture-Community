@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "PACS Capture Community",
+  "version": "0.1.0",
+  "side_panel": {
+    "default_path": "panel.html"
+  },
+  "description": "Save observed WADO-URI DICOM instances from explicitly approved viewers to a local study folder.",
+  "permissions": [
+    "nativeMessaging",
+    "debugger",
+    "activeTab",
+    "storage",
+    "sidePanel"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "PACS Capture Community"
+  },
+  "options_page": "options.html",
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "minimum_chrome_version": "116"
+}

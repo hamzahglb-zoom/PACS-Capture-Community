@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PACS Capture Community</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body class="panel">
+  <div class="container">
+    <header>
+      <h1><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/><circle cx="12" cy="12" r="4"/></svg>PACS Capture</h1>
+      <div class="status-indicator" id="statusIndicator"><span class="dot" id="statusDot"></span><span id="statusText">Idle</span></div>
+    </header>
+    <section class="watch">
+      <div class="line">
+        <h2 id="watchStudy">Waiting for study</h2>
+        <select aria-label="Study in this session" id="studies" hidden></select>
+        <a id="history" href="history.html" target="_blank" rel="noopener">Downloads</a>
+      </div>
+      <div class="totals">
+        <div>Images<b id="images">0</b></div>
+        <div>Series<b id="seriesCount">0</b></div>
+        <div title="File count at the last transfer">In folder<b id="folderCount">-</b></div>
+      </div>
+      <div class="line latest">
+        <svg viewBox="0 0 20 20" width="16" height="16" stroke="currentColor" stroke-width="1.5" fill="none" aria-hidden="true"><path d="m2 6 8-4 8 4-8 4zM2 10l8 4 8-4M2 14l8 4 8-4"/></svg>
+        <span id="recentSeries">Waiting for images</span><b id="recentImages"></b>
+      </div>
+    </section>
+    <div class="modes">
+      <label>Auto capture<input id="auto" type="checkbox" role="switch"></label>
+      <label>Auto download<input id="backgroundSave" type="checkbox" role="switch"></label>
+    </div>
+    <div id="captureNote" role="status" hidden></div>
+    <section class="transfer" id="transfer">
+      <div class="line"><small id="batchLabel">Latest batch</small><strong id="pct"></strong></div>
+      <h2 id="jobTitle" aria-live="polite">DICOM download</h2>
+      <progress id="meter" max="100" value="0" aria-label="Batch progress"></progress>
+      <div id="breakdown"><div class="stats">
+        <span>Downloaded <b id="success">0</b></span><span>Skipped <b id="skipped">0</b></span><span>Failed <b id="failed">0</b></span>
+      </div></div>
+      <div id="performance"><div class="metrics">
+        <span>Speed <b id="mb_s">-</b></span><span>ETA <b id="eta">-</b></span>
+      </div></div>
+      <div id="adaptive" hidden>Up to <b id="parallelLimit">8</b> parallel downloads</div>
+      <div id="jobHint"></div>
+    </section>
+    <div class="commands">
+      <button class="primary" id="download" disabled>Download DICOM</button>
+      <div class="buttons">
+        <button id="btnStart" class="primary" disabled>Start capture</button>
+        <button id="hold" hidden>Pause downloads</button>
+        <button id="btnStop" class="stop" disabled>Stop capture</button>
+      </div>
+      <button class="stop" id="cancel" hidden>Cancel download</button>
+    </div>
+    <div id="http" hidden>Loopback HTTP &middot; Synthetic data only</div>
+    <details>
+      <summary><span id="nativeStatusIndicator"><span class="dot" id="nativeStatusDot"></span>Host &middot; <span id="nativeStatusText">Disconnected</span></span><span>Tools</span></summary>
+      <div class="line"><div id="nativeVersionInfo"></div><button id="btnTestNative">Test connection</button></div>
+      <div class="line"><label><input type="checkbox" id="showDiagnostics"> Diagnostics</label><a href="#" id="optionsLink">Manage sites</a></div>
+      <div class="line"><span id="originInfo"></span><span><b id="urlCount">0</b> requests</span></div>
+      <button id="btnClear" disabled>Clear session</button>
+    <div class="section diagnostics-section" id="diagnosticsSection" style="display: none;">
+      <h3>Diagnostics</h3>
+      <div class="diagnostics-grid">
+        <div class="diag-item"><span class="diag-label">Total Net Events</span><span class="diag-value" id="diagTotalNet">0</span></div>
+        <div class="diag-item"><span class="diag-label">requestWillBeSent</span><span class="diag-value" id="diagReqWillBeSent">0</span></div>
+        <div class="diag-item"><span class="diag-label">Matching Tab</span><span class="diag-value" id="diagMatchingTab">0</span></div>
+        <div class="diag-item"><span class="diag-label">Allowed Origin</span><span class="diag-value" id="diagAllowedOrigin">0</span></div>
+        <div class="diag-item"><span class="diag-label">WADO Matches</span><span class="diag-value" id="diagWadoMatches">0</span></div>
+        <div class="diag-item"><span class="diag-label">JPEG Excluded</span><span class="diag-value" id="diagJpegExcl">0</span></div>
+        <div class="diag-item"><span class="diag-label">Unique Captured</span><span class="diag-value" id="diagUniqueCaptured">0</span></div>
+        <div class="diag-item"><span class="diag-label">Network.enable</span><span class="diag-value" id="diagNetEnable">-</span></div>
+        <div class="diag-item"><span class="diag-label">Attach Error</span><span class="diag-value" id="diagAttachErr">-</span></div>
+      </div>
+      <div class="diag-details" id="diagRejectedOrigins" style="margin-top: 12px; display: none;">
+        <h4 style="font-size: 11px; color: var(--fg-secondary); margin-bottom: 6px;">Rejected WADO Origins (count)</h4>
+        <pre id="diagRejectedOriginsContent" style="font-size: 10px; color: var(--fg-muted); background: var(--bg-tertiary); padding: 8px; border-radius: 4px; overflow-x: auto; max-height: 120px; white-space: pre-wrap;"></pre>
+      </div>
+      <div class="diag-details" id="diagEffectiveAllowlist" style="margin-top: 12px; display: none;">
+        <h4 style="font-size: 11px; color: var(--fg-secondary); margin-bottom: 6px;">Effective Allowlist at Capture Start</h4>
+        <pre id="diagEffectiveAllowlistContent" style="font-size: 10px; color: var(--fg-muted); background: var(--bg-tertiary); padding: 8px; border-radius: 4px; overflow-x: auto; max-height: 120px; white-space: pre-wrap;"></pre>
+      </div>
+    </div>
+
+    </details>
+    <div class="toast-container" id="toastContainer"></div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Manage sites · PACS Capture</title>
+<style>
+body{background:#0d1522;color:#edf5ff;font:15px/1.55 "Segoe UI",sans-serif;margin:5vh auto;padding:0 22px;max-width:670px}
+section,article{background:#152237;border:1px solid #30435f;padding:22px;border-radius:14px;margin:12px 0}
+h1,h2,p{margin:0 0 12px}h1{font-size:30px}h2{font-size:19px;margin-top:24px}
+small,#status{color:#63e4ca;font-weight:600}p,div{color:#bfcfe2;overflow-wrap:anywhere}
+input,button{border-radius:8px;padding:11px 14px;font:inherit}
+input{display:block;width:100%;box-sizing:border-box;margin:6px 0 15px;background:#0d1522;color:white;border:1px solid #46607b}
+button{border:0;cursor:pointer;background:#55e3c6;font-weight:600;color:#092d32;margin-right:10px}
+article button{margin-top:12px;padding:6px 14px}article button:last-child{background:#432939;color:#ffc5cb}
+</style><body><small>PACS CAPTURE &nbsp; / &nbsp; Community 0.1.0</small><h1>Manage sites</h1>
+<section><p>Check the current tab’s address or paste a viewer link. Only the site address and port are saved.</p>
+<label>PACS viewer<input id="viewer" autocomplete="off" spellcheck="false" placeholder="https://viewer.example.org"></label>
+<label>DICOM server<input id="server" autocomplete="off" spellcheck="false" placeholder="Leave blank to use the viewer address"></label>
+<p>Use only approved sites. Use HTTPS. HTTP is available only for local testing on loopback. Chrome grants host access across ports. Capture checks the exact ports you approve.</p>
+<button id="save">Add site</button></section>
+<div role="status" id="status"></div>
+<h2>Saved sites</h2><div id="list"></div>
+<script type="module" src="options.js"></script></body></html>
