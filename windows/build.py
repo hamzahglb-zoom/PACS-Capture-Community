@@ -59,9 +59,9 @@ if __name__ == "__main__":
         sample.unlink()
     csc = Path(os.environ["WINDIR"]) / "Microsoft.NET/Framework64/v4.0.30319/csc.exe"
     subprocess.run([str(csc), "/nologo", "/target:winexe", "/r:System.Windows.Forms.dll",
-                    "/r:System.Drawing.dll", "/out:dist/Chrome Setup.exe", "windows/Guide.cs"], check=True)
+                    "/r:System.Drawing.dll", "/out:" + str(OUT / "Chrome Setup.exe"), str(HERE / "Guide.cs")], check=True)
     iscc = shutil.which("iscc") or str(Path(os.environ["ProgramFiles(x86)"]) / "Inno Setup 6/ISCC.exe")
-    subprocess.run([iscc, "windows/setup.iss"], check=True)
+    subprocess.run([iscc, str(HERE / "setup.iss")], check=True)
     exe = ROOT / "output/PACS-Capture-Setup.exe"
     checksum = hashlib.sha256(exe.read_bytes()).hexdigest()
     print("Installer SHA256", checksum)
