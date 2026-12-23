@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pacs-capture-community"
+version = "0.1.0"
+description = "Local Chrome native messaging host for explicitly approved WADO-URI viewers"
+requires-python = ">=3.12"
+dependencies = ["pydicom>=3.0.2,<4", "requests>=2.32.5,<3", "urllib3>=2.6.3,<3"]
+license = "MIT"
+
+[project.scripts]
+pacs-community-host = "download_engine.native_host:run_host"
+pacs-community-register = "download_engine.register:main"
+
+[tool.setuptools]
+packages = ["download_engine"]
